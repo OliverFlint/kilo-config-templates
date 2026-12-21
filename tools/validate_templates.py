@@ -34,6 +34,10 @@ CATALOGUE = {
 }
 ROLE_NAMES = {role for role, _, _ in CATALOGUE.values()}
 READ_ONLY = {"delivery-lead", "plan", "review", "security-review", "ask"}
+REVIEW_ROLES = {"review", "security-review"}
+GIT = "git --no-pager --no-optional-locks"
+DIFF = GIT + " diff --no-ext-diff --no-textconv"
+REVIEW_BASH = {"*": "deny", GIT + " status --short --branch": "ask", DIFF: "ask", DIFF + " *": "ask"}
 SOL = "openai/gpt-6.2-sol"
 ASTRA = "openai/gpt-6.3-astra"
 FLASH = "openrouter/deepseek/deepseek-v4.1-flash"
@@ -57,7 +61,10 @@ def assert_catalogue(cfg, folder, name):
         assert prompt_path.is_file() and prompt_path.read_text().strip()
         assert a["permission"] == roles.setdefault(role, a["permission"]), agent_id
         if role in READ_ONLY:
-            assert a["permission"]["edit"] == a["permission"]["bash"] == a["permission"]["task"] == "deny"
+            assert a["permission"]["edit"] == a["permission"]["task"] == "deny"
+            assert a["permission"]["bash"] == (REVIEW_BASH if role in REVIEW_ROLES and not restricted else "deny")
+            if role in REVIEW_ROLES and not restricted:
+                assert list(a["permission"]["bash"]) == list(REVIEW_BASH)
         if restricted:
             assert all(a["permission"][tool] == "deny" for tool in ("task", "webfetch", "websearch"))
         if role in ("code", "debug") and not restricted:
@@ -96,6 +103,7 @@ def assert_routing(cfg):
 global_cfg = load(ROOT / "global" / "kilo.jsonc")
 assert_baseline(global_cfg)
 assert_routing(global_cfg)
+assert global_cfg["agent"]["review"]["permission"]["bash"] == REVIEW_BASH
 assert global_cfg["experimental"]["openTelemetry"] is False
 for name, allowed in EXPECTED.items():
     folder = ROOT / "templates" / name
@@ -120,7 +128,8 @@ for name, allowed in EXPECTED.items():
         agent = cfg["agent"][role]
         assert agent["mode"] == "primary" and agent["permission"]["task"] == "deny"
         if role in ("delivery-lead", "security-review"):
-            assert agent["permission"]["edit"] == "deny" and agent["permission"]["bash"] == "deny"
+            assert agent["permission"]["edit"] == "deny"
+            assert agent["permission"]["bash"] == (REVIEW_BASH if role == "security-review" and name != "restricted-client-azure" else "deny")
     assert not (folder / ".kilo/agent-manager.json").exists()
     assert not (folder / ".kilo/setup-script.ps1").exists()
     assert "/.kilo/worktrees/" in (folder / ".kilocodeignore").read_text()

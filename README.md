@@ -1,6 +1,6 @@
 # Kilo Code configuration templates
 
-Version 1.2 | December 2026 | Windows / VS Code / Kilo CLI
+Version 1.3 | December 2026 | Windows / VS Code / Kilo CLI
 
 A copy-and-configure kit for Oliver's Dynamics 365, Dataverse, Power Platform, Azure, .NET and TypeScript development workflow.
 
@@ -44,7 +44,7 @@ All repository profiles now include 18 selectable model-tiered agents and nine r
 
 ## Model strategy
 
-Each profile contains a selectable Review agent for an independent, read-only review. This agent cannot edit, execute shell commands, delegate or use built-in web tools. It asks for a prioritised findings list. Other tools or global integrations may still exist; disable unneeded integrations. Code remains the default agent. The global baseline remains a simple default for unconfigured repositories; the repository templates supply the full catalogue. Copy the complete .kilo directory, including .kilo/prompts/. All tiers of a role share prompts and permissions. Plan, Ask, Delivery Lead, Review and Security Review explicitly deny writes and shell execution. Azure tiers intentionally use the same approved example model and omit reasoning variants until configured. The personal profile uses Flash for lightweight tasks. The consultancy profiles use Sol for auxiliary tasks so opening a Sol session does not implicitly send auxiliary context to OpenRouter; subagents/compaction generally inherit the active model unless configured otherwise. All Azure profile model paths (including memory, title, compaction and subagents) point to Azure, and delegation is denied.
+Each profile contains a selectable Review agent for an independent, read-only review. Review agents cannot edit, delegate or use built-in web tools. In standard profiles, they can request approval for narrowly scoped local Git inspection; the restricted Azure profile retains shell denial. See [PR-REVIEW.md](PR-REVIEW.md). It asks for a prioritised findings list. Other tools or global integrations may still exist; disable unneeded integrations. Code remains the default agent. The global baseline remains a simple default for unconfigured repositories; the repository templates supply the full catalogue. Copy the complete .kilo directory, including .kilo/prompts/. All tiers of a role share prompts and permissions. Plan, Ask and Delivery Lead deny writes and shell execution. Review and Security Review deny writes and all shell commands except approval-gated Git inspection in standard profiles. Azure tiers intentionally use the same approved example model and omit reasoning variants until configured. The personal profile uses Flash for lightweight tasks. The consultancy profiles use Sol for auxiliary tasks so opening a Sol session does not implicitly send auxiliary context to OpenRouter; subagents/compaction generally inherit the active model unless configured otherwise. All Azure profile model paths (including memory, title, compaction and subagents) point to Azure, and delegation is denied.
 
 ## Privacy controls
 

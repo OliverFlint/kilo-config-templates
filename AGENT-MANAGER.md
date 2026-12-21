@@ -17,7 +17,7 @@ Do not commit or prepopulate .kilo/agent-manager.json: Kilo uses it for generate
 
 All four profiles now include 18 user-selectable primary agents. [AGENT-SELECTION.md](AGENT-SELECTION.md) contains the complete catalogue with provider/model and reasoning variant per profile. The same role prompt and permissions are reused across its tiers.
 
-Use Delivery Lead and Plan first, then parallelise independent Code scopes with the appropriate tier. Use Test, Review, Security Review and Docs when the changes are ready. Read-only roles deny edits and shell. Test and Docs have scope instructions, not file-level write confinement. Child task delegation requires approval for Code/Debug in normal profiles and is denied throughout the restricted profile. The shared-agent board is off in all profiles.
+Use Delivery Lead and Plan first, then parallelise independent Code scopes with the appropriate tier. Use Test, Review, Security Review and Docs when the changes are ready. Read-only roles deny edits; Review and Security Review may request approved local Git inspection in standard profiles (see [PR-REVIEW.md](PR-REVIEW.md)). Other shell commands are denied. Test and Docs have scope instructions, not file-level write confinement. Child task delegation requires approval for Code/Debug in normal profiles and is denied throughout the restricted profile. The shared-agent board is off in all profiles.
 
 ## Recommended worktree workflow
 

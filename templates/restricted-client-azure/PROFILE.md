@@ -11,3 +11,5 @@ If an approved Azure deployment is unavailable, do not use an AI agent for restr
 Agent Manager: see AGENT-MANAGER.md in the pack. Merge agent-manager/gitignore.agent-manager into .gitignore, review the optional setup guard before using it, and start worktrees only from a branch that contains this profile.
 
 Version 1.2: 18 model-tiered primary agents with shared prompts in .kilo/prompts/. Copy the whole .kilo directory (including prompt files); see AGENT-SELECTION.md. All tiers use the same Azure example deployment until the client approves separate deployments.
+
+Version 1.3: reviewers retain shell denial; use a client-approved sanitised diff. See PR-REVIEW.md.
