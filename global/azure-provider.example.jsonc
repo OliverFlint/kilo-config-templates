@@ -1,0 +1,24 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  "provider": {
+    "azure": {
+      "options": {
+        "apiKey": "{env:KILO_CLIENT_AZURE_API_KEY}",
+        "resourceName": "{env:KILO_CLIENT_AZURE_RESOURCE}"
+      },
+      "models": {
+        "gpt-5.5": {
+          "id": "REPLACE_WITH_APPROVED_DEPLOYMENT_NAME",
+          "name": "Client approved Azure GPT-5.5 (example)",
+          "reasoning": true,
+          "tool_call": true,
+          "temperature": false,
+          "limit": {
+            "context": 32768,
+            "output": 4096
+          }
+        }
+      }
+    }
+  }
+}

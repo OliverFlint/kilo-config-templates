@@ -1,0 +1,4 @@
+# Merge these entries into your existing repository .gitignore.
+# Keep .kilo/kilo.jsonc, agent definitions and approved hooks versioned.
+/.kilo/agent-manager.json
+/.kilo/worktrees/

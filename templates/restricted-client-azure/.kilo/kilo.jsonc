@@ -1,0 +1,343 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  "disabled_providers": [
+    "kilo",
+    "openai",
+    "openrouter"
+  ],
+  "share": "disabled",
+  "default_agent": "code",
+  "enabled_providers": [
+    "azure"
+  ],
+  "model": "azure/gpt-5.5",
+  "small_model": "azure/gpt-5.5",
+  "memory_model": "azure/gpt-5.5",
+  "subagent_model": "azure/gpt-5.5",
+  "snapshot": false,
+  "agent": {
+    "delivery-lead": {
+      "mode": "primary",
+      "description": "Delivery planning, task ownership and integration order (Advanced: Approved Azure)",
+      "model": "azure/gpt-5.5",
+      "prompt": "{file:./prompts/delivery-lead.md}",
+      "permission": {
+        "task": "deny",
+        "edit": "deny",
+        "bash": "deny",
+        "webfetch": "deny",
+        "websearch": "deny"
+      }
+    },
+    "delivery-lead-expert": {
+      "mode": "primary",
+      "description": "Delivery planning, task ownership and integration order (Expert: Approved Azure)",
+      "model": "azure/gpt-5.5",
+      "prompt": "{file:./prompts/delivery-lead.md}",
+      "permission": {
+        "task": "deny",
+        "edit": "deny",
+        "bash": "deny",
+        "webfetch": "deny",
+        "websearch": "deny"
+      }
+    },
+    "plan": {
+      "mode": "primary",
+      "description": "Solution architecture and implementation planning (Advanced: Approved Azure)",
+      "model": "azure/gpt-5.5",
+      "prompt": "{file:./prompts/plan.md}",
+      "permission": {
+        "task": "deny",
+        "edit": "deny",
+        "bash": "deny",
+        "webfetch": "deny",
+        "websearch": "deny"
+      }
+    },
+    "plan-expert": {
+      "mode": "primary",
+      "description": "Solution architecture and implementation planning (Expert: Approved Azure)",
+      "model": "azure/gpt-5.5",
+      "prompt": "{file:./prompts/plan.md}",
+      "permission": {
+        "task": "deny",
+        "edit": "deny",
+        "bash": "deny",
+        "webfetch": "deny",
+        "websearch": "deny"
+      }
+    },
+    "code": {
+      "mode": "primary",
+      "description": "Software implementation and refactoring (Efficient: Approved Azure)",
+      "model": "azure/gpt-5.5",
+      "prompt": "{file:./prompts/code.md}",
+      "permission": {
+        "task": "deny",
+        "bash": "ask",
+        "webfetch": "deny",
+        "websearch": "deny"
+      }
+    },
+    "code-advanced": {
+      "mode": "primary",
+      "description": "Software implementation and refactoring (Advanced: Approved Azure)",
+      "model": "azure/gpt-5.5",
+      "prompt": "{file:./prompts/code.md}",
+      "permission": {
+        "task": "deny",
+        "bash": "ask",
+        "webfetch": "deny",
+        "websearch": "deny"
+      }
+    },
+    "code-expert": {
+      "mode": "primary",
+      "description": "Software implementation and refactoring (Expert: Approved Azure)",
+      "model": "azure/gpt-5.5",
+      "prompt": "{file:./prompts/code.md}",
+      "permission": {
+        "task": "deny",
+        "bash": "ask",
+        "webfetch": "deny",
+        "websearch": "deny"
+      }
+    },
+    "debug": {
+      "mode": "primary",
+      "description": "Root cause analysis and targeted fixes (Advanced: Approved Azure)",
+      "model": "azure/gpt-5.5",
+      "prompt": "{file:./prompts/debug.md}",
+      "permission": {
+        "task": "deny",
+        "bash": "ask",
+        "webfetch": "deny",
+        "websearch": "deny"
+      }
+    },
+    "debug-expert": {
+      "mode": "primary",
+      "description": "Root cause analysis and targeted fixes (Expert: Approved Azure)",
+      "model": "azure/gpt-5.5",
+      "prompt": "{file:./prompts/debug.md}",
+      "permission": {
+        "task": "deny",
+        "bash": "ask",
+        "webfetch": "deny",
+        "websearch": "deny"
+      }
+    },
+    "review": {
+      "mode": "primary",
+      "description": "Independent, read-only code review (Advanced: Approved Azure)",
+      "model": "azure/gpt-5.5",
+      "prompt": "{file:./prompts/review.md}",
+      "permission": {
+        "task": "deny",
+        "edit": "deny",
+        "bash": "deny",
+        "webfetch": "deny",
+        "websearch": "deny"
+      }
+    },
+    "review-expert": {
+      "mode": "primary",
+      "description": "Independent, read-only code review (Expert: Approved Azure)",
+      "model": "azure/gpt-5.5",
+      "prompt": "{file:./prompts/review.md}",
+      "permission": {
+        "task": "deny",
+        "edit": "deny",
+        "bash": "deny",
+        "webfetch": "deny",
+        "websearch": "deny"
+      }
+    },
+    "security-review": {
+      "mode": "primary",
+      "description": "Read-only security and privacy review (Advanced: Approved Azure)",
+      "model": "azure/gpt-5.5",
+      "prompt": "{file:./prompts/security-review.md}",
+      "permission": {
+        "task": "deny",
+        "edit": "deny",
+        "bash": "deny",
+        "webfetch": "deny",
+        "websearch": "deny"
+      }
+    },
+    "security-review-expert": {
+      "mode": "primary",
+      "description": "Read-only security and privacy review (Expert: Approved Azure)",
+      "model": "azure/gpt-5.5",
+      "prompt": "{file:./prompts/security-review.md}",
+      "permission": {
+        "task": "deny",
+        "edit": "deny",
+        "bash": "deny",
+        "webfetch": "deny",
+        "websearch": "deny"
+      }
+    },
+    "test": {
+      "mode": "primary",
+      "description": "Focused unit and integration tests (Efficient: Approved Azure)",
+      "model": "azure/gpt-5.5",
+      "prompt": "{file:./prompts/test.md}",
+      "permission": {
+        "task": "deny",
+        "bash": "ask",
+        "webfetch": "deny",
+        "websearch": "deny"
+      }
+    },
+    "test-advanced": {
+      "mode": "primary",
+      "description": "Focused unit and integration tests (Advanced: Approved Azure)",
+      "model": "azure/gpt-5.5",
+      "prompt": "{file:./prompts/test.md}",
+      "permission": {
+        "task": "deny",
+        "bash": "ask",
+        "webfetch": "deny",
+        "websearch": "deny"
+      }
+    },
+    "docs": {
+      "mode": "primary",
+      "description": "Developer documentation, ADRs and handovers (Efficient: Approved Azure)",
+      "model": "azure/gpt-5.5",
+      "prompt": "{file:./prompts/docs.md}",
+      "permission": {
+        "task": "deny",
+        "bash": "deny",
+        "webfetch": "deny",
+        "websearch": "deny"
+      }
+    },
+    "ask": {
+      "mode": "primary",
+      "description": "Read-only technical assistance and codebase exploration (Efficient: Approved Azure)",
+      "model": "azure/gpt-5.5",
+      "prompt": "{file:./prompts/ask.md}",
+      "permission": {
+        "task": "deny",
+        "edit": "deny",
+        "bash": "deny",
+        "webfetch": "deny",
+        "websearch": "deny"
+      }
+    },
+    "ask-advanced": {
+      "mode": "primary",
+      "description": "Read-only technical assistance and codebase exploration (Advanced: Approved Azure)",
+      "model": "azure/gpt-5.5",
+      "prompt": "{file:./prompts/ask.md}",
+      "permission": {
+        "task": "deny",
+        "edit": "deny",
+        "bash": "deny",
+        "webfetch": "deny",
+        "websearch": "deny"
+      }
+    },
+    "general": {
+      "model": "azure/gpt-5.5"
+    },
+    "explore": {
+      "model": "azure/gpt-5.5"
+    },
+    "orchestrator": {
+      "model": "azure/gpt-5.5"
+    },
+    "compaction": {
+      "model": "azure/gpt-5.5"
+    }
+  },
+  "permission": {
+    "*": "ask",
+    "read": {
+      "*": "allow",
+      "*.env": "deny",
+      "**/*.env": "deny",
+      "*.env.*": "deny",
+      "**/*.env.*": "deny",
+      "*.tfstate": "deny",
+      "**/*.tfstate": "deny",
+      "*.tfstate.*": "deny",
+      "**/*.tfstate.*": "deny",
+      "*.tfvars": "deny",
+      "**/*.tfvars": "deny",
+      "*.tfvars.json": "deny",
+      "**/*.tfvars.json": "deny",
+      "*.tfplan": "deny",
+      "**/*.tfplan": "deny",
+      "*.pem": "deny",
+      "**/*.pem": "deny",
+      "*.key": "deny",
+      "**/*.key": "deny",
+      "*.pfx": "deny",
+      "**/*.pfx": "deny",
+      "*.p12": "deny",
+      "**/*.p12": "deny",
+      "*.snk": "deny",
+      "**/*.snk": "deny",
+      "*.kdbx": "deny",
+      "**/*.kdbx": "deny",
+      "*.publishsettings": "deny",
+      "**/*.publishsettings": "deny",
+      "local.settings.json": "deny",
+      "**/local.settings.json": "deny",
+      "appsettings.Production.json": "deny",
+      "**/appsettings.Production.json": "deny",
+      "secrets.json": "deny",
+      "**/secrets.json": "deny",
+      "NuGet.Config": "deny",
+      "**/NuGet.Config": "deny",
+      "nuget.config": "deny",
+      "**/nuget.config": "deny",
+      ".npmrc": "deny",
+      "**/.npmrc": "deny",
+      "secrets/**": "deny",
+      "**/secrets/**": "deny",
+      "credentials/**": "deny",
+      "**/credentials/**": "deny",
+      "production-data/**": "deny",
+      "**/production-data/**": "deny",
+      "data-exports/**": "deny",
+      "**/data-exports/**": "deny",
+      "database-backups/**": "deny",
+      "**/database-backups/**": "deny",
+      "logs/**": "deny",
+      "**/logs/**": "deny",
+      ".azure/**": "deny",
+      "**/.azure/**": "deny",
+      ".ssh/**": "deny",
+      "**/.ssh/**": "deny",
+      ".aws/**": "deny",
+      "**/.aws/**": "deny",
+      "*.env.example": "allow",
+      "**/*.env.example": "allow",
+      ".env": "deny",
+      "**/.env": "deny",
+      ".env.*": "deny",
+      "**/.env.*": "deny",
+      ".terraform/**": "deny",
+      "**/.terraform/**": "deny",
+      "crash.log": "deny",
+      "**/crash.log": "deny",
+      "crash.*.log": "deny",
+      "**/crash.*.log": "deny",
+      ".env.example": "allow",
+      "**/.env.example": "allow"
+    },
+    "external_directory": "deny",
+    "bash": "ask",
+    "grep": "ask",
+    "webfetch": "deny",
+    "websearch": "deny",
+    "task": "deny"
+  },
+  "shared_agent_board": false
+}
